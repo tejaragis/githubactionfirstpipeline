@@ -4,11 +4,12 @@ jobs:
     first_job:
        runs-on: ubuntu-latest
        steps:
-         - name: checkout action
-           uses: actions/checkout@v7 
-         - name: wlecome message
-           run : echo "My frist github actios job"
-         - name: list files
-           run: ls 
-         - name: reading files
-           run : cat readme.md
+          - name: chekout action
+            uses: actions/checkout@v7
+          - name: list all the files
+            run: |
+              echo "this is my first file action in github"
+              ls -ltra
+              cat readme.md  
+          - name: generating ascii value
+            run: cowsay -f dragon "run for cover , iam a dragor .....ROAR" >> dragon.txt
