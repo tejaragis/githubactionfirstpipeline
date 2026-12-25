@@ -9,7 +9,7 @@ jobs:
               uses: actions/checkout@v7
             - name: script execution
               run: |
-               chmod +x asciiscirpt.
+               chmod +x asciiscirpt.sh
                ./asciiscirpt.sh
 
 
