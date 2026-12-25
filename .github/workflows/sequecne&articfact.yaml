@@ -1,0 +1,46 @@
+name: Generate ascii works with sequece and artificats
+on:
+    push
+jobs:
+    buildjob:
+        runs-on: ubuntu-latest
+        steps:
+         - name: installing coswsay
+           run: sudo apt-get install cowsay -y
+         - name: execute cowsay cmd
+           run: cowsay -f dragon "run for cover, i am a dragon...roar">> dragon.txt
+         - name: uploading dragonfile
+           uses: actions/upload-artifact@v4
+           with:
+            name: dragontextfile
+            path: dragon.txt
+
+    testjob:
+        needs: buildjob
+        runs-on: ubuntu-latest
+        steps:
+          - name: download-dragonfile
+            uses: actions/download-artifact@v4
+            with:
+                name: dragontextfile
+
+          - name: test file exists
+            run: grep -i "dragon" dragon.txt
+
+    deployjob:
+        needs: testjob
+        runs-on: ubuntu-latest
+        steps:
+            - name: download-dragonfile
+              uses: actions/download-artifact@v4
+              with:
+                name: dragontextfile
+            - name: readfile
+              run: cat dragon.txt
+
+
+        
+
+
+            
+        
