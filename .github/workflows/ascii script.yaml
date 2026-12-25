@@ -1,0 +1,15 @@
+name: ascii script execution
+on:
+    push
+jobs:
+    asciiscriptexecution:
+        runs-on: ubuntu-latest
+        steps:
+            - name: chekcoutaction
+              uses: actions/checkout@v7
+            - name: script execution
+              run: |
+               chmod +x asciiscirpt.
+               ./asciiscirpt.sh
+
+
