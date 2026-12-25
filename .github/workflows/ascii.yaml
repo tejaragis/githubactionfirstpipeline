@@ -1,0 +1,18 @@
+name: ascii workflow
+on: push
+jobs: 
+    ascii-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: checkout repo
+              uses: actions/checkout@v7
+            - name: install cowsay
+              run: sudo apt-get install cowsay -y
+            - name: Eexucting cowsay cmd
+              run: cowsay -f dragon "run for cover, i as a dragon....roar" >> dragon.txt
+            - name: test file exists
+              run: grep -i "dragon" dragon.txt
+            - name: read file
+              run: cat dragon.txt
+            - name: list repo files
+              run: ls -lart
