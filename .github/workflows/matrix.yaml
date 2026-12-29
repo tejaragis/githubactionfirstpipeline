@@ -1,0 +1,27 @@
+name: matrix testing
+on:
+    push:
+    workflow_dispatch:
+
+jobs:
+    deploy-on-ubuntu:
+        runs-on: ubuntu-latest
+        steps:
+            - name: printing docker values
+              run: |
+                  docker info
+            - name: run images
+              run: docker run hello-world
+    delpoy-on-windows:
+        runs-on: windows-latest
+        steps:
+            - name: Echo docker values
+              run: docker info
+            - name: run image
+              run: docker run hello-world
+
+
+        
+
+
+
