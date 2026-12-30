@@ -11,7 +11,7 @@ on:
             - opened
             - closed
         paths-ignore:
-            - README.md
+            - readme.md
         branches:
             - main
 jobs: 
