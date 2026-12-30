@@ -4,7 +4,7 @@ on:
     push:
         branches:
             - main
-            - '!testing/*' #ignoring pushing to any branch name starting with testing using !
+            - '!testingfeature/*' #ignoring pushing to any branch name starting with testing using !
 
     pull_request:
         types:
